@@ -64,4 +64,5 @@ fgsea, EnhancedVolcano, ggplot2. Exact versions of a run are recorded in `result
 
 ## License
 
-To be determined by CCBR (code). MSigDB gene sets: CC BY 4.0 (see `data/README.md`).
+Code: MIT License (see `LICENSE`). Data: the count matrix is also deposited in GEO (GSEXXXXX);
+MSigDB gene sets are distributed under CC BY 4.0 (see `data/README.md`).
