@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Code Ocean environment build step. Recommended starter environment: R 4.4.x.
+# Installs Bioconductor 3.20 packages (the release paired with R 4.4) and MOSuite pinned
+# to the exact commit used for the published analysis.
+set -euo pipefail
+
+Rscript -e '
+options(repos = c(CRAN = "https://cloud.r-project.org"), Ncpus = 4)
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
+if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
+BiocManager::install(version = "3.20", ask = FALSE, update = FALSE)
+BiocManager::install(c(
+  "limma", "edgeR", "sva", "DESeq2", "fgsea", "EnhancedVolcano",
+  "dplyr", "readr", "tidyr", "stringr", "tibble", "purrr", "ggplot2", "ggrepel"
+), ask = FALSE, update = FALSE)
+remotes::install_github(
+  "CCBR/MOSuite@7ac19949a12d63c36b9f71f42ebaddbf94281c81",
+  dependencies = TRUE, upgrade = "never"
+)
+stopifnot(requireNamespace("MOSuite"), requireNamespace("fgsea"), requireNamespace("EnhancedVolcano"))
+'

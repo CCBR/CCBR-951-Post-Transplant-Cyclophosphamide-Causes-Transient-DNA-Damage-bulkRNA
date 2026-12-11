@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Code Ocean entry point ("Set as File to Run"). Also works locally: cd code && ./run
+set -euo pipefail
+cd "$(dirname "$0")"
+Rscript run_all.R "$@"
