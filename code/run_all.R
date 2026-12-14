@@ -8,7 +8,8 @@ stages <- c(
   "03_gsea_human_hallmark_S8.R",
   "04_fig4B_volcano.R",
   "05_fig4EF_enrichment.R",
-  "06_figure_pathway_lists.R"
+  "06_figure_pathway_lists.R",
+  "07_compare_to_reference.R"
 )
 
 source(file.path("R", "common.R"))

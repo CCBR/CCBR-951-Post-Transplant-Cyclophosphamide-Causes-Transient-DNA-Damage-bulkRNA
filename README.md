@@ -14,15 +14,18 @@ The single-cell RNA-seq analysis for the same manuscript is in a separate reposi
 code/          analysis scripts; `run` is the entry point
   R/common.R   shared paths and constants
 data/          inputs (see data/README.md)
-environment/   postInstall: package installation for the capsule environment
+environment/   postInstall and renv.lock: capsule package environment
 results/       created by the run (not tracked)
 ```
 
 ## Running
 
-On Code Ocean: **Reproducible Run** (the file to run is `code/run`).
+On Code Ocean, select the **R 4.5.1 / Ubuntu 22.04** starter. Use
+[`environment/postInstall`](environment/postInstall) as the Post-Install Script; it embeds the
+capsule's [`renv.lock`](environment/renv.lock). Set `code/run` as the file to run and start a
+**Reproducible Run**.
 
-Locally (R 4.4, Bioconductor 3.20; install packages as in `environment/postInstall`):
+Locally, use R 4.5.1 with the capsule's locked packages installed, then run:
 
 ```sh
 cd code
@@ -41,8 +44,11 @@ Runtime is a few minutes on 4 CPUs and < 4 GB RAM.
 | `04_fig4B_volcano.R` | Volcano plots (p < 0.05, \|log2FC\| ≥ 1), labelling the genes discussed in the text plus the top 5 by p-value | `figures/Fig4B_volcano/` | Fig 4B |
 | `05_fig4EF_enrichment.R` | Enrichment plots for Hallmark oxidative phosphorylation and glycolysis | `figures/Fig4EF_enrichment/` | Fig 4E, 4F |
 | `06_figure_pathway_lists.R` | Pathways plotted in the figures (FDR < 0.05; 4C: all mouse Hallmark; S8: all human Hallmark; S9: top 10 up/down by NES per GO subcollection) | `tables/figure_pathway_lists/` | Fig 4C, S8, S9 |
+| `07_compare_to_reference.R` | Compare DEG/GSEA results, figure pathway lists, labels, and panel statistics against the R 4.4.3 reference | `tables/concordance_with_R4.4.3_reference.csv` | Reproducibility check |
 
 `results/logs/` contains one log per stage, `run_summary.tsv` and `session_info.txt`.
+Review the concordance report even if the run completes: the 29 checks should contain no
+`DIFFERENT` rows. The comparison tests scientific outputs, not pixel-identical rendering.
 
 ## Upstream processing (not run here)
 
@@ -59,8 +65,13 @@ ComBat-adjusted expression for visualization only) is not regenerated in this ca
 
 ## Key software
 
-R 4.4, MOSuite ([CCBR/MOSuite](https://github.com/CCBR/MOSuite) commit `7ac1994`), limma, edgeR,
-fgsea, EnhancedVolcano, ggplot2. Exact versions of a run are recorded in `results/logs/session_info.txt`.
+The manuscript analysis used R 4.4.3 / Bioconductor 3.20; its package lock is retained for
+[reference](environment/renv_R4.4.3_published_analysis.lock). The capsule uses R 4.5.1 with
+Bioconductor 3.22 and retains the manuscript versions of limma (3.62.2), edgeR (4.4.2),
+fgsea (1.32.4), BiocParallel (1.40.1), and MOSuite
+([CCBR/MOSuite](https://github.com/CCBR/MOSuite) commit `7ac1994`). These pins preserved
+concordance in a clean restore on Biowulf. Runtime versions are recorded in
+`results/logs/session_info.txt`.
 
 ## License
 

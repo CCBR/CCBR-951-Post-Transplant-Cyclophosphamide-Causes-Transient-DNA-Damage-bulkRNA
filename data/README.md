@@ -6,6 +6,7 @@
 | `ccbr951_bulk_sample_metadata.csv` | One row per sample: `Sample` (matches count columns), `Group` (tissue_condition_day), `Batch` (A/B), `drug_exposure` (day), `Label` (sequencing library ID), `cust1` (upstream QC status; all `pass`). |
 | `msigdb_v2023_2_hallmark_go_subset.tsv.gz` | MSigDB 2023.2 gene sets used for GSEA: mouse (`MSigDB_2023.2.Mm`) MH Hallmark and M5 GO BP/CC/MF, and human (`MSigDB_2023.2.Hs`) H Hallmark. Columns: `pathways_database`, `species`, `collection`, `gene_set_name`, `gene_symbol`. |
 | `mouse_to_human_orthologs_l2psupp_0.0-14.csv` | Mouse-to-human gene symbol map used for the human Hallmark analysis (Figure S8), exported with `l2psupp::m2h()` (l2psupp 0.0-14), first human symbol per mouse gene. Blank `human_gene` = no ortholog. |
+| `reference_R4.4.3/` | Reference outputs of the published analysis (R 4.4.3, Bioconductor 3.20): DEG and GSEA tables, figure pathway lists, Figure 4B labels and Figure 4E/4F statistics, in the same format the workflow writes. Used only by `07_compare_to_reference.R`. |
 
 ## Group codes
 
